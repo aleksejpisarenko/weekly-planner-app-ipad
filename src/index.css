@@ -1,0 +1,151 @@
+/* ================================================================
+   Weekly Planner — design tokens and base styles
+   Look: iOS Calendar. White grid, hairlines, red "today" badge,
+   pastel event pills. Light and dark follow the system setting.
+   ================================================================ */
+
+:root {
+  /* Surfaces */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --weekend: #f6f6f8;
+  --fill: rgba(118, 118, 128, 0.12);
+  --fill-strong: rgba(118, 118, 128, 0.2);
+  --segment: #ffffff;
+  --hairline: #dcdce1;
+  --backdrop: rgba(0, 0, 0, 0.32);
+
+  /* Text */
+  --text: #1c1c1e;
+  --text-2: #6e6e73;
+  --text-3: #a4a4aa;
+
+  /* Accent (today badge, links, primary button) */
+  --accent: #d93025;
+  --accent-text: #d93025;
+  --on-accent: #ffffff;
+
+  /* Note colours: dot, pill background, pill text */
+  --blue-dot: #007aff;
+  --blue-bg: #d9e9ff;
+  --blue-fg: #0a4a9c;
+  --purple-dot: #af52de;
+  --purple-bg: #eddcf9;
+  --purple-fg: #6b2a94;
+  --green-dot: #34c759;
+  --green-bg: #d6f3de;
+  --green-fg: #1b6b33;
+  --orange-dot: #ff9500;
+  --orange-bg: #ffe8c7;
+  --orange-fg: #8a4b00;
+  --pink-dot: #ff2d55;
+  --pink-bg: #ffdce4;
+  --pink-fg: #a11a44;
+  --teal-dot: #30b0c7;
+  --teal-bg: #d2eff3;
+  --teal-fg: #0b5f6b;
+
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+    "Segoe UI", Roboto, sans-serif;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: light dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0b0d;
+    --surface: #1c1c1e;
+    --weekend: #141416;
+    --fill: rgba(118, 118, 128, 0.24);
+    --fill-strong: rgba(118, 118, 128, 0.36);
+    --segment: #636366;
+    --hairline: #2c2c30;
+    --backdrop: rgba(0, 0, 0, 0.55);
+
+    --text: #f2f2f7;
+    --text-2: #a1a1a8;
+    --text-3: #6c6c72;
+
+    --accent: #d93025;
+    --accent-text: #ff6a61;
+
+    --blue-dot: #0a84ff;
+    --blue-bg: #10305a;
+    --blue-fg: #9ccaff;
+    --purple-dot: #bf5af2;
+    --purple-bg: #3b2152;
+    --purple-fg: #e0b3f7;
+    --green-dot: #30d158;
+    --green-bg: #133c22;
+    --green-fg: #8be5a3;
+    --orange-dot: #ff9f0a;
+    --orange-bg: #4a3008;
+    --orange-fg: #ffc878;
+    --pink-dot: #ff375f;
+    --pink-bg: #4f1626;
+    --pink-fg: #ffa6b9;
+    --teal-dot: #40c8e0;
+    --teal-bg: #0e3a42;
+    --teal-fg: #95deeb;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--bg);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
